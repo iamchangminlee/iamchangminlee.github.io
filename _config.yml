@@ -18,8 +18,8 @@ linkedin: https://www.linkedin.com/in/changmin-lee-698470257/
 cv_link: ./assets/files/Changmin_Lee_CV.pdf
 
 avatar: ./assets/profile-360.webp
-favicon: ./favicon.svg
-favicon_dark: ./favicon.svg
+favicon: ./favicon-vml.png
+favicon_dark: ./favicon-vml.png
 
 enable_footnote: true
 auto_dark_mode: false

@@ -29,3 +29,7 @@ Source: https://www.overleaf.com/latex/templates/resume-template-by-anubhav/dhmk
 ## Owner-provided materials
 
 Changmin Lee supplied the portrait, personal information, publication metadata, and research figures and authorized their use on this homepage. Template licensing does not grant unrestricted reuse of the portrait, figures, or personal content. No separate StyleID figure credit appears at the owner's request.
+
+## VML favicon
+
+The browser-tab icon, favicon-vml.png, is an unmodified copy of the Visual Media Lab logo served by the official KAIST Visual Media Lab website at https://vml.kaist.ac.kr/favicon.png (retrieved November 24, 2026). It is used at the site owner's request to represent their lab affiliation. The theme's CC0 license does not apply to this lab logo.
