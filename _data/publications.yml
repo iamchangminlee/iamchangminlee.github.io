@@ -1,4 +1,12 @@
 main:
+  - title: Editability Map-Guided Morphing for 4D Gaussian Head Avatar Stylization
+    authors: <strong>Changmin Lee</strong>, Hyeonho Na, Kwan Yun, Junyong Noh
+    conference_short: AAAI 2027
+    conference: AAAI Conference on Artificial Intelligence, 2027. Accepted.
+    image: ./assets/emms-teaser.webp
+    image_full: ./assets/img/emms-full.webp
+    image_ratio: 4607 / 1316
+
   - title: "StyleID: A Perception-Aware Dataset and Metric for Stylization-Agnostic Facial Identity Recognition"
     authors: Kwan Yun, <strong>Changmin Lee</strong>, Ayeong Jeong, Youngseo Kim, Seungmi Lee, Junyong Noh
     conference_short: SIGGRAPH 2026
