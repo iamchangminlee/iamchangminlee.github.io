@@ -8,14 +8,9 @@ const neutralButtons = [...neutralViews.querySelectorAll("button")];
 
 function showNeutral(option, button) {
   const label = button.textContent;
-  const url = media + "selected/" + option.value + "/neutral-" + button.dataset.view + ".webp?v=9";
-  const hasGaussCtrl = !Object.hasOwn(option.dataset, "threeMethods");
-  byId("neutral-labels").classList.toggle("neutral", hasGaussCtrl);
-  byId("neutral-gaussctrl").hidden = !hasGaussCtrl;
+  const url = media + "selected/" + option.value + "/neutral-" + button.dataset.view + ".webp?v=10";
   neutralImage.src = url;
-  neutralImage.width = hasGaussCtrl ? 2200 : 1650;
-  const methods = hasGaussCtrl ? "DGE, GaussCtrl, GAE and EMMA" : "DGE, GAE and EMMA";
-  neutralImage.alt = `${option.textContent} at ${label}. ${methods} from left to right.`;
+  neutralImage.alt = `${option.textContent} at ${label}. DGE, GaussCtrl, GAE and EMMA from left to right.`;
   byId("study-neutral-link").href = url;
   byId("neutral-caption").textContent = `Neutral state · ${label} · DGE rendered with the subject-specific camera calibration`;
   for (const viewButton of neutralButtons) {
