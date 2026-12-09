@@ -2,6 +2,38 @@ const byId = (id) => document.getElementById(id);
 const media = document.querySelector('meta[name="emma-media-root"]')?.content ?? "media/";
 const select = byId("study-case");
 const player = byId("study-animation");
+const neutralImage = byId("study-neutral");
+const neutralViews = byId("study-views");
+const neutralButtons = [...neutralViews.querySelectorAll("button")];
+
+function showNeutral(option, view) {
+  const camera = view.toUpperCase();
+  const url = media + "selected/" + option.value + "/neutral-" + view + ".webp";
+  neutralImage.src = url;
+  neutralImage.alt = `${option.textContent} at ${camera}. DGE, GaussCtrl, GAE and EMMA from left to right.`;
+  byId("study-neutral-link").href = url;
+  byId("neutral-caption").textContent = `Neutral state · View ${camera}`;
+  for (const button of neutralButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  }
+}
+
+function changeNeutralCase(option) {
+  const views = option.dataset.neutralViews.split(" ");
+  for (const [index, button] of neutralButtons.entries()) {
+    const view = views[index];
+    button.hidden = !view;
+    button.dataset.view = view ?? "";
+    button.textContent = view?.toUpperCase() ?? "";
+  }
+  neutralViews.hidden = views.length < 2;
+  showNeutral(option, views.includes(option.dataset.view) ? option.dataset.view : views[0]);
+}
+
+for (const button of neutralButtons) {
+  button.addEventListener("click", () => showNeutral(select.selectedOptions[0], button.dataset.view));
+}
+changeNeutralCase(select.selectedOptions[0]);
 
 select.addEventListener("change", () => {
   const option = select.selectedOptions[0];
@@ -22,6 +54,7 @@ select.addEventListener("change", () => {
   fallback.textContent = `Play the ${style} comparison`;
   player.setAttribute("aria-label", `${style} animation at view ${camera}, comparing the input avatar, GAE and EMMA`);
   byId("animation-caption").textContent = `View ${camera}`;
+  changeNeutralCase(option);
 });
 
 for (const player of document.querySelectorAll("video")) {
