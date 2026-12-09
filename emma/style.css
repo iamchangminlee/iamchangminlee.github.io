@@ -66,26 +66,16 @@ figcaption { color: var(--muted); font-size: .94rem; margin-top: .65rem; }
   background: #fff; color: var(--text); font: inherit;
 }
 .study-reference p, .result-caption { color: var(--muted); font-size: .94rem; }
-.study-result + .study-result { margin-top: 1.8rem; }
 .study-result h3 { margin-bottom: .45rem; }
-.study-heading {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: .4rem 1rem; flex-wrap: wrap; margin-bottom: .6rem;
-}
-.study-heading h3 { margin: 0; }
-.study-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
-.study-controls button, .citation-actions button {
+.citation-actions button {
   min-height: 2.35rem; padding: .38rem .7rem; border: 1px solid #c6c6c6; border-radius: .28rem;
   background: #fff; color: var(--text); font: inherit; font-size: .925rem; cursor: pointer;
 }
-.study-controls button:hover, .citation-actions button:hover { border-color: #4e4e4e; }
-.study-controls button[aria-pressed="true"] { color: #fff; background: #353535; border-color: #353535; }
+.citation-actions button:hover { border-color: #4e4e4e; }
 .comparison-labels {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   text-align: center; margin: .45rem 0 .3rem; gap: .2rem; font-weight: 600;
 }
-.comparison-labels.neutral { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.comparison-labels.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .result-caption { margin-top: .6rem; }
 .method-figure img { width: 100%; }
 .method-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.2rem; }

@@ -9,10 +9,10 @@
   <meta property="og:image" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp">
   <link rel="canonical" href="https://iamchangminlee.github.io/emma/">
   <meta name="theme-color" content="#ffffff">
-  <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
   <title>Editability Map-Guided Morphing for 4D Gaussian Head Avatar Stylization</title>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="page.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="page.js?v=5"></script>
+  <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Qualitative results</h2>
-          <p>Explore the eight stylizations featured in the video. Each case opens at the camera view used in the video.</p>
+          <p>The source avatar, GaussianAvatar-Editor (GAE), and EMMA are shown side by side under the same held-out motion and camera view.</p>
         </div>
 
         <div class="study-reference">
@@ -70,61 +70,28 @@
           <div>
             <label for="study-case">Target style</label>
             <select id="study-case">
-              <option value="306_incredible_v2" data-subject="306" data-variant="2" data-motion="EXP-2" data-video-view="n01" data-study-view="n01" data-neutral-views="n01 n03 n10" selected>Mr. Incredible</option>
-              <option value="306_alien_v1" data-subject="306" data-variant="1" data-motion="EXP-2" data-video-view="n01" data-study-view="n03" data-neutral-views="n03 n00 n10">Alien</option>
-              <option value="306_na_vi_v2" data-subject="306" data-variant="2" data-motion="EXP-2" data-video-view="n01" data-study-view="n03" data-neutral-views="n03 n01 n10">Na’vi</option>
-              <option value="306_clown_v1" data-subject="306" data-variant="1" data-motion="EXP-2" data-video-view="n01" data-study-view="n01" data-neutral-views="n03 n01 n10">Clown</option>
-              <option value="218_megamind_v2" data-subject="218" data-variant="2" data-motion="EXP-9" data-video-view="n03" data-study-view="n05" data-neutral-views="n03 n05 n10">Megamind</option>
-              <option value="218_gru_v2" data-subject="218" data-variant="2" data-motion="EXP-9" data-video-view="n03" data-study-view="" data-neutral-views="n03">Gru</option>
-              <option value="264_yoda_v1" data-subject="264" data-variant="1" data-motion="EXP-9" data-video-view="n01" data-study-view="n05" data-neutral-views="n03 n05 n10">Yoda</option>
-              <option value="264_thanos_v2" data-subject="264" data-variant="2" data-motion="EXP-9" data-video-view="n01" data-study-view="" data-neutral-views="n01">Thanos</option>
+              <option value="306_incredible_v2" data-subject="306" data-motion="EXP-2" data-view="n01" selected>Mr. Incredible</option>
+              <option value="306_alien_v1" data-subject="306" data-motion="EXP-2" data-view="n03">Alien</option>
+              <option value="306_na_vi_v2" data-subject="306" data-motion="EXP-2" data-view="n03">Na’vi</option>
+              <option value="306_clown_v1" data-subject="306" data-motion="EXP-2" data-view="n01">Clown</option>
+              <option value="218_megamind_v2" data-subject="218" data-motion="EXP-9" data-view="n05">Megamind</option>
+              <option value="264_yoda_v1" data-subject="264" data-motion="EXP-9" data-view="n05">Yoda</option>
             </select>
-            <p id="study-case-label">Subject 306 · Variant 2 · EXP-2</p>
+            <p id="study-case-label">Subject 306 · EXP-2</p>
           </div>
         </div>
 
         <div class="study-result">
-          <div class="study-heading">
-            <h3>Animation in held-out motion</h3>
-            <div id="animation-views" class="study-controls" hidden role="group" aria-label="Select an animation view">
-              <button type="button" data-set="video" aria-pressed="true">Video view</button>
-              <button type="button" data-set="study" aria-pressed="false">Study view</button>
-            </div>
-          </div>
-          <div id="animation-comparison-labels" class="comparison-labels">
-            <span>Source motion</span>
-            <span id="animation-gae">GAE</span>
-            <strong>EMMA</strong>
-          </div>
-          <video id="study-animation" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/video.mp4" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/video.webp" controls playsinline loop preload="none" width="1650" height="802" aria-label="Mr. Incredible animation comparing source motion, GAE and EMMA at view N01">
-            <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/video.mp4">Play the Mr. Incredible comparison</a>
-          </video>
-          <p id="animation-caption" class="result-caption">Video view N01 · Source motion, GaussianAvatar-Editor (GAE), and EMMA.</p>
-        </div>
-
-        <div class="study-result">
-          <div class="study-heading">
-            <h3>Neutral-state comparison</h3>
-            <div id="study-views" class="study-controls" hidden role="group" aria-label="Select a neutral-state view">
-              <button type="button" data-view="n01" aria-pressed="true">N01</button>
-              <button type="button" data-view="n03" aria-pressed="false">N03</button>
-              <button type="button" data-view="n10" aria-pressed="false">N10</button>
-            </div>
-          </div>
-          <div id="neutral-methods" class="comparison-labels neutral">
-            <span>DGE</span>
-            <span>GaussCtrl</span>
+          <h3>Animation in held-out motion</h3>
+          <div class="comparison-labels">
+            <span>Input avatar</span>
             <span>GAE</span>
             <strong>EMMA</strong>
           </div>
-          <div id="neutral-source" class="comparison-labels two" hidden>
-            <span>Source avatar</span>
-            <strong>EMMA</strong>
-          </div>
-          <a id="study-neutral-link" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp">
-            <img id="study-neutral" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp" width="2200" height="802" loading="lazy" alt="Mr. Incredible, view N01. DGE, GaussCtrl, GAE and EMMA from left to right.">
-          </a>
-          <p id="neutral-caption" class="result-caption">View N01 · User study comparison.</p>
+          <video id="study-animation" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.webp" controls playsinline loop preload="none" width="1650" height="802" aria-label="Mr. Incredible animation at view N01, comparing the input avatar, GAE and EMMA">
+            <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4">Play the Mr. Incredible comparison</a>
+          </video>
+          <p id="animation-caption" class="result-caption">View N01</p>
         </div>
       </div>
     </section>
