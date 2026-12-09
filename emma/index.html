@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>Editability Map-Guided Morphing for 4D Gaussian Head Avatar Stylization</title>
   <link rel="stylesheet" href="style.css?v=6">
-  <script defer src="page.js?v=6"></script>
+  <script defer src="page.js?v=7"></script>
   <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
 </head>
 <body id="top">
@@ -45,7 +45,22 @@
 
     <section class="abstract wrap">
       <h2>Abstract</h2>
-      <p>A stylized portrait can change both the appearance and the shape of a face. Applying those changes to a rigged Gaussian avatar requires deciding where each Gaussian should move, change color, or preserve its source structure. EMMA builds a multi-view target from one stylized frontal image and uses per-Gaussian editability maps to guide the morph. Adaptive subdivision adds detail where the existing Gaussians provide insufficient coverage. Local anchors and distribution constraints preserve the avatar’s response to its original motion controls, allowing facial expressions and head poses held out during fitting to drive the stylized result.</p>
+      <p>
+        Transforming animatable 4D Gaussian head avatars into target styles requires
+        modifying appearance and geometry while preserving the source identity and facial
+        motion. Existing methods using diffusion-edited renderings as supervision
+        struggle when stylization requires coordinated changes to the source avatar's
+        facial proportions, overall head shape, and silhouette. This difficulty arises because the edited views provide view-specific targets instead of a consistent 3D target shape before optimization. We propose <em>Editability Map-Guided
+        Morphing</em>, which constructs target supervision from a stylized frontal image
+        and a corresponding textured mesh. The image captures detailed appearance,
+        while the mesh provides an explicit geometric reference and consistent
+        multi-view supervision. Per-Gaussian editability maps separately weight target
+        geometry, target appearance, and source preservation. We formulate an
+        animatability-preserving objective that maintains rendering quality under
+        unseen poses and expressions without animated-frame supervision. Experiments
+        on diverse target characters demonstrate improved target consistency and
+        animation stability over baselines.
+      </p>
     </section>
 
     <section class="section wrap film" id="video">
@@ -109,10 +124,10 @@
             <span>GAE</span>
             <strong>EMMA</strong>
           </div>
-          <a id="study-neutral-link" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp">
-            <img id="study-neutral" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp" width="2200" height="802" loading="lazy" alt="Mr. Incredible at N01. DGE, GaussCtrl, GAE and EMMA from left to right.">
+          <a id="study-neutral-link" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=7">
+            <img id="study-neutral" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=7" width="2200" height="802" loading="lazy" alt="Mr. Incredible at N01. DGE, GaussCtrl, GAE and EMMA from left to right.">
           </a>
-          <p id="neutral-caption" class="result-caption">Neutral state · View N01</p>
+          <p id="neutral-caption" class="result-caption">Neutral state · View N01 · DGE vertically aligned for display</p>
         </div>
       </div>
     </section>

@@ -8,11 +8,11 @@ const neutralButtons = [...neutralViews.querySelectorAll("button")];
 
 function showNeutral(option, view) {
   const camera = view.toUpperCase();
-  const url = media + "selected/" + option.value + "/neutral-" + view + ".webp";
+  const url = media + "selected/" + option.value + "/neutral-" + view + ".webp?v=7";
   neutralImage.src = url;
   neutralImage.alt = `${option.textContent} at ${camera}. DGE, GaussCtrl, GAE and EMMA from left to right.`;
   byId("study-neutral-link").href = url;
-  byId("neutral-caption").textContent = `Neutral state · View ${camera}`;
+  byId("neutral-caption").textContent = `Neutral state · View ${camera} · DGE vertically aligned for display`;
   for (const button of neutralButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.view === view));
   }
