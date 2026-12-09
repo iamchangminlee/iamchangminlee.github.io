@@ -6,15 +6,20 @@ const neutralImage = byId("study-neutral");
 const neutralViews = byId("study-views");
 const neutralButtons = [...neutralViews.querySelectorAll("button")];
 
-function showNeutral(option, view) {
-  const camera = view.toUpperCase();
-  const url = media + "selected/" + option.value + "/neutral-" + view + ".webp?v=8";
+function showNeutral(option, button) {
+  const label = button.textContent;
+  const url = media + "selected/" + option.value + "/neutral-" + button.dataset.view + ".webp?v=9";
+  const hasGaussCtrl = !Object.hasOwn(option.dataset, "threeMethods");
+  byId("neutral-labels").classList.toggle("neutral", hasGaussCtrl);
+  byId("neutral-gaussctrl").hidden = !hasGaussCtrl;
   neutralImage.src = url;
-  neutralImage.alt = `${option.textContent} at ${camera}. DGE, GaussCtrl, GAE and EMMA from left to right.`;
+  neutralImage.width = hasGaussCtrl ? 2200 : 1650;
+  const methods = hasGaussCtrl ? "DGE, GaussCtrl, GAE and EMMA" : "DGE, GAE and EMMA";
+  neutralImage.alt = `${option.textContent} at ${label}. ${methods} from left to right.`;
   byId("study-neutral-link").href = url;
-  byId("neutral-caption").textContent = `Neutral state · View ${camera} · DGE rendered with the subject-specific camera calibration`;
-  for (const button of neutralButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  byId("neutral-caption").textContent = `Neutral state · ${label} · DGE rendered with the subject-specific camera calibration`;
+  for (const viewButton of neutralButtons) {
+    viewButton.setAttribute("aria-pressed", String(viewButton === button));
   }
 }
 
@@ -24,36 +29,33 @@ function changeNeutralCase(option) {
     const view = views[index];
     button.hidden = !view;
     button.dataset.view = view ?? "";
-    button.textContent = view?.toUpperCase() ?? "";
   }
   neutralViews.hidden = views.length < 2;
-  showNeutral(option, views.includes(option.dataset.view) ? option.dataset.view : views[0]);
+  showNeutral(option, neutralButtons[0]);
 }
 
 for (const button of neutralButtons) {
-  button.addEventListener("click", () => showNeutral(select.selectedOptions[0], button.dataset.view));
+  button.addEventListener("click", () => showNeutral(select.selectedOptions[0], button));
 }
 changeNeutralCase(select.selectedOptions[0]);
 
 select.addEventListener("change", () => {
   const option = select.selectedOptions[0];
-  const { subject, motion, view } = option.dataset;
+  const { subject, motion } = option.dataset;
   const base = media + "selected/" + option.value + "/";
   const style = option.textContent;
-  const camera = view.toUpperCase();
   const portrait = byId("study-input");
   portrait.src = base + "input.webp";
   portrait.alt = `Input avatar for NeRSemble subject ${subject}`;
   byId("study-case-label").textContent = `Subject ${subject} · ${motion}`;
 
   player.pause();
-  player.src = base + "comparison.mp4";
-  player.poster = base + "comparison.webp";
+  player.src = base + "comparison.mp4?v=9";
+  player.poster = base + "comparison.webp?v=9";
   const fallback = player.querySelector("a");
   fallback.href = player.src;
   fallback.textContent = `Play the ${style} comparison`;
-  player.setAttribute("aria-label", `${style} animation at view ${camera}, comparing the input avatar, GAE and EMMA`);
-  byId("animation-caption").textContent = `View ${camera}`;
+  player.setAttribute("aria-label", `${style} animation comparing the input avatar, GAE and EMMA`);
   changeNeutralCase(option);
 });
 
