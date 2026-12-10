@@ -4,9 +4,14 @@ const select = byId("study-case");
 const player = byId("study-animation");
 const neutralImage = byId("study-neutral");
 const viewSlider = byId("study-view-slider");
+const previousView = byId("study-previous-view");
+const nextView = byId("study-next-view");
 const autoAdvance = byId("study-auto-advance");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const viewed = new Set();
 let advanceTimer;
+let animationVisible = false;
+let playbackPending = !reducedMotion;
 
 function showNeutral(option, viewIndex = 0) {
   const views = option.dataset.neutralViews.split(" ");
@@ -15,6 +20,8 @@ function showNeutral(option, viewIndex = 0) {
   viewSlider.max = views.length - 1;
   viewSlider.value = viewIndex;
   viewSlider.disabled = views.length < 2;
+  previousView.disabled = select.selectedIndex === 0 && viewIndex === 0;
+  nextView.disabled = select.selectedIndex === select.options.length - 1 && viewIndex === views.length - 1;
   neutralImage.src = url;
   neutralImage.alt = `${option.textContent} at ${label}. Source avatar, DGE, GaussCtrl, GaussianAvatar-Editor and EMMA from left to right.`;
   byId("study-neutral-link").href = url;
@@ -26,8 +33,16 @@ function showNeutral(option, viewIndex = 0) {
 
 showNeutral(select.selectedOptions[0]);
 byId("study-views").hidden = false;
+previousView.hidden = false;
+nextView.hidden = false;
 
-function changeCase() {
+function playVisibleAnimation() {
+  if (!animationVisible || !playbackPending) return;
+  playbackPending = false;
+  player.play().catch(() => {});
+}
+
+function changeCase(autoplay = !reducedMotion, viewIndex = 0) {
   clearTimeout(advanceTimer);
   viewed.clear();
   const option = select.selectedOptions[0];
@@ -44,27 +59,49 @@ function changeCase() {
   for (const [index, button] of styleButtons.entries()) {
     button.setAttribute("aria-pressed", String(index === select.selectedIndex));
   }
-  showNeutral(option);
+  showNeutral(option, viewIndex);
+  playbackPending = autoplay;
+  playVisibleAnimation();
 }
 
 function advanceStyle(play = false) {
   if (!autoAdvance.checked || select.selectedIndex >= select.options.length - 1) return;
   select.selectedIndex += 1;
-  changeCase();
-  if (play) player.play().catch(() => {});
+  changeCase(play || (!animationVisible && !reducedMotion));
 }
 
-viewSlider.addEventListener("input", () => {
+function selectView(index) {
   clearTimeout(advanceTimer);
-  showNeutral(select.selectedOptions[0], viewSlider.valueAsNumber);
-});
-viewSlider.addEventListener("change", () => {
+  if (animationVisible) player.pause();
+  showNeutral(select.selectedOptions[0], index);
+}
+
+function scheduleAdvance() {
   const last = Number(viewSlider.max);
   if (autoAdvance.checked && player.paused && last > 0 && viewed.size === last + 1 && viewSlider.valueAsNumber === last) {
     clearTimeout(advanceTimer);
     advanceTimer = setTimeout(advanceStyle, 3000);
   }
-});
+}
+
+function moveView(direction) {
+  const index = viewSlider.valueAsNumber + direction;
+  if (index >= 0 && index <= Number(viewSlider.max)) {
+    selectView(index);
+    scheduleAdvance();
+    return;
+  }
+  const option = select.options[select.selectedIndex + direction];
+  if (!option) return;
+  select.value = option.value;
+  const entryView = direction < 0 ? option.dataset.neutralViews.split(" ").length - 1 : 0;
+  changeCase(!animationVisible && !reducedMotion, entryView);
+}
+
+previousView.addEventListener("click", () => moveView(-1));
+nextView.addEventListener("click", () => moveView(1));
+viewSlider.addEventListener("input", () => selectView(viewSlider.valueAsNumber));
+viewSlider.addEventListener("change", scheduleAdvance);
 autoAdvance.addEventListener("change", () => clearTimeout(advanceTimer));
 player.addEventListener("play", () => clearTimeout(advanceTimer));
 player.addEventListener("ended", () => advanceStyle(true));
@@ -106,7 +143,17 @@ for (const player of document.querySelectorAll("video")) {
   });
 }
 
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const animationThreshold = .35;
+new IntersectionObserver(([entry]) => {
+  animationVisible = entry.intersectionRatio >= animationThreshold;
+  if (!animationVisible && !player.paused) {
+    playbackPending = true;
+    player.pause();
+  }
+  playVisibleAnimation();
+}, { threshold: animationThreshold }).observe(player);
+
+if (!reducedMotion) {
   byId("paper-video").play().catch(() => {});
 }
 
