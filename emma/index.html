@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.4/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=21">
-  <script defer src="page.js?v=21"></script>
+  <link rel="stylesheet" href="style.css?v=22">
+  <script defer src="page.js?v=22"></script>
   <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
 </head>
 <body id="top">
@@ -145,19 +145,20 @@
             <span>Gaussian<wbr>Avatar-Editor</span>
             <strong>EMMA</strong>
           </div>
-          <div class="study-neutral-frame">
+          <div class="study-comparison-frame">
             <a id="study-neutral-link" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=14">
               <img id="study-neutral" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=14" width="2750" height="802" loading="lazy" alt="Mr. Incredible at View 1. Source avatar, DGE, GaussCtrl, GaussianAvatar-Editor and EMMA from left to right.">
             </a>
-            <button id="study-previous-style" class="study-style-arrow" type="button" aria-label="Previous style" aria-controls="study-neutral study-animation" hidden></button>
-            <button id="study-next-style" class="study-style-arrow" type="button" aria-label="Next style" aria-controls="study-neutral study-animation" hidden></button>
+            <button class="study-style-arrow" type="button" data-step="-1" aria-label="Previous style" aria-controls="study-neutral study-animation" hidden></button>
+            <button class="study-style-arrow" type="button" data-step="1" aria-label="Next style" aria-controls="study-neutral study-animation" hidden></button>
           </div>
           <div id="study-views" class="study-controls" hidden>
-            <input id="study-view-slider" type="range" min="0" max="2" step="1" value="0" aria-label="Neutral-state view" aria-valuetext="View 1 of 3" aria-controls="study-neutral">
-            <div class="study-view-meta">
-              <output id="study-view-status" for="study-view-slider">View 1 of 3</output>
-              <label><input id="study-auto-advance" type="checkbox" checked> Auto-advance styles</label>
+            <div class="study-view-dots" role="group" aria-label="Neutral-state views">
+              <button class="study-view-dot" type="button" aria-label="View 1" aria-pressed="true" aria-controls="study-neutral"></button>
+              <button class="study-view-dot" type="button" aria-label="View 2" aria-pressed="false" aria-controls="study-neutral"></button>
+              <button class="study-view-dot" type="button" aria-label="View 3" aria-pressed="false" aria-controls="study-neutral"></button>
             </div>
+            <label class="study-auto-label"><input id="study-auto-advance" type="checkbox" checked> Auto-advance</label>
           </div>
         </div>
 
@@ -168,9 +169,13 @@
             <span>Gaussian<wbr>Avatar-Editor</span>
             <strong>EMMA</strong>
           </div>
-          <video id="study-animation" src="https://iamchangminlee.github.io/emma/playback/306_incredible_v2.mp4" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.webp?v=9" controls muted playsinline preload="none" width="1650" height="802" aria-label="Mr. Incredible animation comparing the source avatar, GaussianAvatar-Editor and EMMA">
-            <a href="https://iamchangminlee.github.io/emma/playback/306_incredible_v2.mp4">Play the Mr. Incredible comparison</a>
-          </video>
+          <div class="study-comparison-frame">
+            <video id="study-animation" src="https://iamchangminlee.github.io/emma/playback/306_incredible_v2.mp4" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.webp?v=9" controls muted playsinline preload="none" width="1650" height="802" aria-label="Mr. Incredible animation comparing the source avatar, GaussianAvatar-Editor and EMMA">
+              <a href="https://iamchangminlee.github.io/emma/playback/306_incredible_v2.mp4">Play the Mr. Incredible comparison</a>
+            </video>
+            <button class="study-style-arrow" type="button" data-step="-1" aria-label="Previous style" aria-controls="study-neutral study-animation" hidden></button>
+            <button class="study-style-arrow" type="button" data-step="1" aria-label="Next style" aria-controls="study-neutral study-animation" hidden></button>
+          </div>
         </div>
       </div>
     </section>

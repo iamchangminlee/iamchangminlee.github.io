@@ -4,38 +4,37 @@ const select = byId("study-case");
 const player = byId("study-animation");
 const playbackRoot = new URL(".", player.src);
 const neutralImage = byId("study-neutral");
-const viewSlider = byId("study-view-slider");
-const previousStyle = byId("study-previous-style");
-const nextStyle = byId("study-next-style");
+const viewDots = [...document.querySelectorAll(".study-view-dot")];
+const styleArrows = document.querySelectorAll(".study-style-arrow");
 const autoAdvance = byId("study-auto-advance");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const viewed = new Set();
 let advanceTimer;
+let activeView = 0;
+let neutralVisible = false;
 let animationVisible = false;
 let playbackPending = !reducedMotion;
+if (reducedMotion) autoAdvance.checked = false;
 
 function showNeutral(option, viewIndex = 0) {
   const views = option.dataset.neutralViews.split(" ");
   const label = `View ${viewIndex + 1}`;
   const url = media + "selected/" + option.value + "/neutral-" + views[viewIndex] + ".webp?v=14";
-  viewSlider.max = views.length - 1;
-  viewSlider.value = viewIndex;
-  viewSlider.disabled = views.length < 2;
-  previousStyle.disabled = select.selectedIndex === 0;
-  nextStyle.disabled = select.selectedIndex === select.options.length - 1;
+  activeView = viewIndex;
+  for (const [i, dot] of viewDots.entries()) {
+    dot.hidden = i >= views.length;
+    dot.setAttribute("aria-pressed", String(i === activeView));
+  }
+  for (const arrow of styleArrows) {
+    arrow.disabled = !select.options[select.selectedIndex + Number(arrow.dataset.step)];
+  }
   neutralImage.src = url;
   neutralImage.alt = `${option.textContent} at ${label}. Source avatar, DGE, GaussCtrl, GaussianAvatar-Editor and EMMA from left to right.`;
   byId("study-neutral-link").href = url;
-  const status = `${label} of ${views.length}`;
-  byId("study-view-status").textContent = status;
-  viewSlider.setAttribute("aria-valuetext", status);
-  viewed.add(viewIndex);
 }
 
 showNeutral(select.selectedOptions[0]);
 byId("study-views").hidden = false;
-previousStyle.hidden = false;
-nextStyle.hidden = false;
+for (const arrow of styleArrows) arrow.hidden = false;
 
 function playVisibleAnimation() {
   if (!animationVisible || !playbackPending) return;
@@ -45,7 +44,6 @@ function playVisibleAnimation() {
 
 function changeCase(autoplay = !reducedMotion) {
   clearTimeout(advanceTimer);
-  viewed.clear();
   const option = select.selectedOptions[0];
   const base = media + "selected/" + option.value + "/";
   const style = option.textContent;
@@ -63,24 +61,27 @@ function changeCase(autoplay = !reducedMotion) {
   showNeutral(option);
   playbackPending = autoplay;
   playVisibleAnimation();
+  scheduleAdvance();
 }
 
 function advanceStyle(play = false) {
   if (autoAdvance.checked) moveStyle(1, play || (!animationVisible && !reducedMotion));
 }
 
-function selectView(index) {
-  clearTimeout(advanceTimer);
-  if (animationVisible) player.pause();
-  showNeutral(select.selectedOptions[0], index);
-}
-
 function scheduleAdvance() {
-  const last = Number(viewSlider.max);
-  if (autoAdvance.checked && player.paused && last > 0 && viewed.size === last + 1 && viewSlider.valueAsNumber === last) {
-    clearTimeout(advanceTimer);
-    advanceTimer = setTimeout(advanceStyle, 3000);
-  }
+  clearTimeout(advanceTimer);
+  if (!autoAdvance.checked || !neutralVisible || animationVisible) return;
+  const option = select.selectedOptions[0];
+  const last = option.dataset.neutralViews.split(" ").length - 1;
+  if (activeView === last && select.selectedIndex === select.options.length - 1) return;
+  advanceTimer = setTimeout(() => {
+    if (activeView === last) {
+      advanceStyle();
+    } else {
+      showNeutral(option, activeView + 1);
+      scheduleAdvance();
+    }
+  }, 3000);
 }
 
 function moveStyle(direction, autoplay) {
@@ -90,12 +91,16 @@ function moveStyle(direction, autoplay) {
   changeCase(autoplay);
 }
 
-previousStyle.addEventListener("click", () => moveStyle(-1));
-nextStyle.addEventListener("click", () => moveStyle(1));
-viewSlider.addEventListener("input", () => selectView(viewSlider.valueAsNumber));
-viewSlider.addEventListener("change", scheduleAdvance);
-autoAdvance.addEventListener("change", () => clearTimeout(advanceTimer));
-player.addEventListener("play", () => clearTimeout(advanceTimer));
+for (const arrow of styleArrows) {
+  arrow.addEventListener("click", () => moveStyle(Number(arrow.dataset.step)));
+}
+for (const [index, dot] of viewDots.entries()) {
+  dot.addEventListener("click", () => {
+    showNeutral(select.selectedOptions[0], index);
+    scheduleAdvance();
+  });
+}
+autoAdvance.addEventListener("change", scheduleAdvance);
 player.addEventListener("ended", () => advanceStyle(true));
 
 const gallery = byId("style-gallery");
@@ -135,15 +140,22 @@ for (const player of document.querySelectorAll("video")) {
   });
 }
 
-const animationThreshold = .35;
-new IntersectionObserver(([entry]) => {
-  animationVisible = entry.intersectionRatio >= animationThreshold;
+const comparisonThreshold = .35;
+const comparisonObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const visible = entry.intersectionRatio >= comparisonThreshold;
+    if (entry.target === player) animationVisible = visible;
+    else neutralVisible = visible;
+  }
   if (!animationVisible && !player.paused) {
     playbackPending = true;
     player.pause();
   }
   playVisibleAnimation();
-}, { threshold: animationThreshold }).observe(player);
+  scheduleAdvance();
+}, { threshold: comparisonThreshold });
+comparisonObserver.observe(neutralImage);
+comparisonObserver.observe(player);
 
 if (!reducedMotion) {
   byId("paper-video").play().catch(() => {});
