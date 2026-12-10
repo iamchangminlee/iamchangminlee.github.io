@@ -4,9 +4,9 @@ main:
     conference_short: AAAI 2027
     conference: AAAI Conference on Artificial Intelligence, 2027. Accepted.
     pdf: https://arxiv.org/abs/2612.14733
+    supplementary: https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/supplementary.pdf
     code: https://github.com/iamchangminlee/emma
     page: https://iamchangminlee.github.io/emma/
-    bibtex: https://iamchangminlee.github.io/emma/lee2027emma.bib
     image: ./assets/emms-teaser.webp
     image_full: ./assets/img/emms-full.webp
     image_ratio: 4607 / 1316
