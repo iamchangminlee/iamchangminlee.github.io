@@ -2,10 +2,11 @@ const byId = (id) => document.getElementById(id);
 const media = document.querySelector('meta[name="emma-media-root"]')?.content ?? "media/";
 const select = byId("study-case");
 const player = byId("study-animation");
+const playbackRoot = new URL(".", player.src);
 const neutralImage = byId("study-neutral");
 const viewSlider = byId("study-view-slider");
-const previousView = byId("study-previous-view");
-const nextView = byId("study-next-view");
+const previousStyle = byId("study-previous-style");
+const nextStyle = byId("study-next-style");
 const autoAdvance = byId("study-auto-advance");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const viewed = new Set();
@@ -20,8 +21,8 @@ function showNeutral(option, viewIndex = 0) {
   viewSlider.max = views.length - 1;
   viewSlider.value = viewIndex;
   viewSlider.disabled = views.length < 2;
-  previousView.disabled = select.selectedIndex === 0 && viewIndex === 0;
-  nextView.disabled = select.selectedIndex === select.options.length - 1 && viewIndex === views.length - 1;
+  previousStyle.disabled = select.selectedIndex === 0;
+  nextStyle.disabled = select.selectedIndex === select.options.length - 1;
   neutralImage.src = url;
   neutralImage.alt = `${option.textContent} at ${label}. Source avatar, DGE, GaussCtrl, GaussianAvatar-Editor and EMMA from left to right.`;
   byId("study-neutral-link").href = url;
@@ -33,8 +34,8 @@ function showNeutral(option, viewIndex = 0) {
 
 showNeutral(select.selectedOptions[0]);
 byId("study-views").hidden = false;
-previousView.hidden = false;
-nextView.hidden = false;
+previousStyle.hidden = false;
+nextStyle.hidden = false;
 
 function playVisibleAnimation() {
   if (!animationVisible || !playbackPending) return;
@@ -42,7 +43,7 @@ function playVisibleAnimation() {
   player.play().catch(() => {});
 }
 
-function changeCase(autoplay = !reducedMotion, viewIndex = 0) {
+function changeCase(autoplay = !reducedMotion) {
   clearTimeout(advanceTimer);
   viewed.clear();
   const option = select.selectedOptions[0];
@@ -50,7 +51,7 @@ function changeCase(autoplay = !reducedMotion, viewIndex = 0) {
   const style = option.textContent;
 
   player.pause();
-  player.src = base + "comparison.mp4?v=9";
+  player.src = new URL(option.value + ".mp4", playbackRoot).href;
   player.poster = base + "comparison.webp?v=9";
   const fallback = player.querySelector("a");
   fallback.href = player.src;
@@ -59,15 +60,13 @@ function changeCase(autoplay = !reducedMotion, viewIndex = 0) {
   for (const [index, button] of styleButtons.entries()) {
     button.setAttribute("aria-pressed", String(index === select.selectedIndex));
   }
-  showNeutral(option, viewIndex);
+  showNeutral(option);
   playbackPending = autoplay;
   playVisibleAnimation();
 }
 
 function advanceStyle(play = false) {
-  if (!autoAdvance.checked || select.selectedIndex >= select.options.length - 1) return;
-  select.selectedIndex += 1;
-  changeCase(play || (!animationVisible && !reducedMotion));
+  if (autoAdvance.checked) moveStyle(1, play || (!animationVisible && !reducedMotion));
 }
 
 function selectView(index) {
@@ -84,22 +83,15 @@ function scheduleAdvance() {
   }
 }
 
-function moveView(direction) {
-  const index = viewSlider.valueAsNumber + direction;
-  if (index >= 0 && index <= Number(viewSlider.max)) {
-    selectView(index);
-    scheduleAdvance();
-    return;
-  }
+function moveStyle(direction, autoplay) {
   const option = select.options[select.selectedIndex + direction];
   if (!option) return;
   select.value = option.value;
-  const entryView = direction < 0 ? option.dataset.neutralViews.split(" ").length - 1 : 0;
-  changeCase(!animationVisible && !reducedMotion, entryView);
+  changeCase(autoplay);
 }
 
-previousView.addEventListener("click", () => moveView(-1));
-nextView.addEventListener("click", () => moveView(1));
+previousStyle.addEventListener("click", () => moveStyle(-1));
+nextStyle.addEventListener("click", () => moveStyle(1));
 viewSlider.addEventListener("input", () => selectView(viewSlider.valueAsNumber));
 viewSlider.addEventListener("change", scheduleAdvance);
 autoAdvance.addEventListener("change", () => clearTimeout(advanceTimer));

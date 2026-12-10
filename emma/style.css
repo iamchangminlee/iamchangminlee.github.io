@@ -39,17 +39,21 @@ video { width: 100%; height: auto; }
 .study-result .title { margin-bottom: 1.5rem; }
 .study-result video, #study-neutral { border-radius: 5px; }
 .study-neutral-frame { position: relative; }
-.study-view-arrow {
+.study-style-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
-  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
-  border: 1px solid var(--border); border-radius: 50%; background: rgb(255 255 255 / .95);
-  box-shadow: 0 1px 4px rgb(0 0 0 / .15); color: #363636;
-  font: 1.8rem/1 system-ui, sans-serif; cursor: pointer;
+  display: grid; place-items: center; width: 2.5rem; height: 2.75rem; padding: 0;
+  border: 0; background: transparent; color: #555; cursor: pointer;
 }
-#study-previous-view { right: calc(100% + .4rem); }
-#study-next-view { left: calc(100% + .4rem); }
-.study-view-arrow:hover:not(:disabled) { border-color: var(--selected); }
-.study-view-arrow:disabled { opacity: .35; cursor: default; }
+.study-style-arrow::before {
+  content: ""; width: .7rem; height: .7rem;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+#study-previous-style { right: calc(100% + .4rem); }
+#study-previous-style::before { transform: rotate(-135deg); }
+#study-next-style { left: calc(100% + .4rem); }
+.study-style-arrow:hover:not(:disabled) { color: var(--selected); }
+.study-style-arrow:disabled { opacity: .3; cursor: default; }
 .study-controls { display: grid; gap: .35rem; margin-top: .85rem; }
 #study-view-slider { width: 100%; min-height: 1.75rem; margin: 0; cursor: ew-resize; }
 .study-controls input { accent-color: var(--selected); }
@@ -93,9 +97,9 @@ video { width: 100%; height: auto; }
 .skip:focus { z-index: 40; inset: .5rem auto auto .5rem; width: auto; height: auto; clip-path: none; background: #fff; padding: .5rem .8rem; }
 
 @media (max-width: 66rem) {
-  .study-view-arrow { width: 1.5rem; height: 2rem; font-size: 1.5rem; }
-  #study-previous-view { right: 100%; }
-  #study-next-view { left: 100%; }
+  .study-style-arrow { width: 1.5rem; }
+  #study-previous-style { right: 100%; }
+  #study-next-style { left: 100%; }
 }
 
 @media (max-width: 768px) {
