@@ -10,7 +10,7 @@ function showNeutral(option, button) {
   const label = button.textContent;
   const url = media + "selected/" + option.value + "/neutral-" + button.dataset.view + ".webp?v=14";
   neutralImage.src = url;
-  neutralImage.alt = `${option.textContent} at ${label}. Source avatar, DGE, GaussCtrl, GAE and EMMA from left to right.`;
+  neutralImage.alt = `${option.textContent} at ${label}. Source avatar, DGE, GaussCtrl, GaussianAvatar-Editor and EMMA from left to right.`;
   byId("study-neutral-link").href = url;
   for (const viewButton of neutralButtons) {
     viewButton.setAttribute("aria-pressed", String(viewButton === button));
@@ -46,7 +46,7 @@ function changeCase() {
   const fallback = player.querySelector("a");
   fallback.href = player.src;
   fallback.textContent = `Play the ${style} comparison`;
-  player.setAttribute("aria-label", `${style} animation comparing the source avatar, GAE and EMMA`);
+  player.setAttribute("aria-label", `${style} animation comparing the source avatar, GaussianAvatar-Editor and EMMA`);
   for (const [index, button] of styleButtons.entries()) {
     button.setAttribute("aria-pressed", String(index === select.selectedIndex));
   }

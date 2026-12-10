@@ -49,6 +49,7 @@ video { width: 100%; height: auto; }
 .comparison-labels {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end; text-align: center; margin: .35rem 0; font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .comparison-labels.neutral { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .result-caption { margin-top: .55rem; text-align: center; font-size: .9rem; }
