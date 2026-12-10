@@ -10,35 +10,35 @@
   <link rel="canonical" href="https://iamchangminlee.github.io/emma/">
   <meta name="theme-color" content="#ffffff">
   <title>Editability Map-Guided Morphing for 4D Gaussian Head Avatar Stylization</title>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script defer src="page.js?v=10"></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script defer src="page.js?v=11"></script>
   <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="intro wrap">
-    <h1>Editability Map-Guided Morphing for 4D Gaussian Head Avatar Stylization</h1>
+    <h1>Editability Map-Guided Morphing <span>for 4D Gaussian Head Avatar Stylization</span></h1>
     <p class="conference">AAAI 2027</p>
     <p class="authors">
-      <span><a href="https://iamchangminlee.github.io/">Changmin Lee</a>,</span>
-      <span>Hyeonho Na,</span>
-      <span>Kwan Yun,</span>
+      <span><a href="https://iamchangminlee.github.io/">Changmin Lee</a></span>
+      <span>Hyeonho Na</span>
+      <span>Kwan Yun</span>
       <span>Junyong Noh</span>
     </p>
     <p class="affiliation">KAIST, Visual Media Lab</p>
-    <div class="actions">
-      <span class="button unavailable" aria-disabled="true" title="Public paper link forthcoming">Paper</span>
+    <nav class="actions" aria-label="Publication links">
+      <a class="button" href="https://arxiv.org/abs/2612.14733">arXiv</a>
       <a class="button" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/supplementary.pdf">Supplementary Material</a>
       <a class="button" href="https://github.com/iamchangminlee/emma">Code</a>
-    </div>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="teaser wrap" aria-label="Paper teaser">
+    <section class="film wrap" id="video" aria-label="Paper video">
       <figure>
-        <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp">
-          <img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp" width="2400" height="686" alt="The EMMA teaser shows source Gaussian head avatars, the stylized characters, and their animation in held-out poses and expressions.">
-        </a>
+        <video src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/emma.mp4" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/video-poster.webp" controls playsinline preload="metadata" width="1920" height="840" aria-label="Paper video showing original and stylized head avatars">
+          <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/emma.mp4">Play the paper video</a>
+        </video>
         <figcaption>From a rigged Gaussian head avatar to a stylized character that can be animated with new poses and expressions.</figcaption>
       </figure>
     </section>
@@ -63,11 +63,43 @@
       </p>
     </section>
 
-    <section class="section wrap film" id="video">
-      <h2>Video</h2>
-      <video src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/emma.mp4" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/video-poster.webp" controls playsinline preload="none" width="1920" height="840" aria-label="Full paper video showing original and stylized head avatars">
-        <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/emma.mp4">Play the full paper video</a>
-      </video>
+    <section class="teaser wrap" aria-label="Paper teaser">
+      <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp">
+        <img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp" width="2400" height="686" loading="lazy" alt="The EMMA teaser shows source Gaussian head avatars, the stylized characters, and their animation in held-out poses and expressions.">
+      </a>
+    </section>
+
+    <section class="section" id="method">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Method</h2>
+          <p>EMMA edits the avatar in its neutral state while retaining the facial rig used for animation.</p>
+        </div>
+        <figure class="method-figure">
+          <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/method.png"><img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/method.png" width="4398" height="1477" loading="lazy" alt="Method overview from the paper. EMMA constructs target supervision from an edited frontal image, computes per-Gaussian editability maps, and optimizes the source avatar in its neutral state."></a>
+        </figure>
+        <div class="method-steps">
+          <article>
+            <h3>Target supervision construction</h3>
+            <p>Fit a target mesh to the frontal edit and complete its texture to provide consistent supervision across camera views.</p>
+          </article>
+          <article>
+            <h3>Per-Gaussian editability maps</h3>
+            <p>Use semantic regions and mesh deformation to assign Gaussian-level weights for geometry, appearance, and source preservation.</p>
+          </article>
+          <article>
+            <h3>Editability map-guided morphing</h3>
+            <p>Optimize the neutral avatar using the editability maps and target views. An animatability-preserving objective maintains local Gaussian structure during the edit.</p>
+          </article>
+        </div>
+        <details class="objective">
+          <summary>Animatability-preserving objective</summary>
+          <figure>
+            <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/animatability.png"><img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/animatability.png" width="2747" height="1219" loading="lazy" alt="The paper’s animatability objective constrains positions and rotations with local anchors and preserves intra-triangle distribution statistics."></a>
+            <figcaption>The anchor loss regularizes Gaussian positions and rotations. The distribution loss preserves local position residuals and constrains color and scale.</figcaption>
+          </figure>
+        </details>
+      </div>
     </section>
 
     <section class="section show" id="results">
@@ -82,7 +114,7 @@
             <img id="study-input" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/input.webp" width="550" height="802" loading="lazy" alt="Input avatar for NeRSemble subject 306">
             <figcaption>Input avatar</figcaption>
           </figure>
-          <div>
+          <div id="style-select">
             <label for="study-case">Target style</label>
             <select id="study-case">
               <option value="306_incredible_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10" selected>Mr. Incredible</option>
@@ -94,8 +126,8 @@
               <option value="264_yoda_v1" data-subject="264" data-motion="EXP-9" data-neutral-views="n05 n03 n10">Yoda</option>
               <option value="264_thanos_v2" data-subject="264" data-motion="EXP-9" data-neutral-views="n01 n03 n10">Thanos</option>
             </select>
-            <p id="study-case-label">Subject 306 · EXP-2</p>
           </div>
+          <div id="style-gallery" class="style-gallery" role="group" aria-label="Target style" hidden></div>
         </div>
 
         <div class="study-result">
@@ -108,6 +140,7 @@
           <video id="study-animation" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.webp?v=9" controls playsinline loop preload="none" width="1650" height="802" aria-label="Mr. Incredible animation comparing the input avatar, GAE and EMMA">
             <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9">Play the Mr. Incredible comparison</a>
           </video>
+          <p id="study-case-label" class="result-caption" aria-live="polite">Subject 306 · EXP-2</p>
         </div>
 
         <div class="study-result" id="3d-comparison">
@@ -131,37 +164,6 @@
           <p id="neutral-caption" class="result-caption">Neutral state · View 1 · DGE rendered with the subject-specific camera calibration</p>
         </div>
       </div>
-    </section>
-
-    <section class="section wrap" id="method">
-      <div class="section-head">
-        <h2>Method</h2>
-        <p>EMMA edits the avatar in its neutral state while retaining the facial rig used for animation.</p>
-      </div>
-      <figure class="method-figure">
-        <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/method.png"><img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/method.png" width="4398" height="1477" loading="lazy" alt="Method overview from the paper. EMMA constructs target supervision from an edited frontal image, computes per-Gaussian editability maps, and optimizes the source avatar in its neutral state."></a>
-      </figure>
-      <div class="method-steps">
-        <article>
-          <h3>Target supervision construction</h3>
-          <p>Fit a target mesh to the frontal edit and complete its texture to provide consistent supervision across camera views.</p>
-        </article>
-        <article>
-          <h3>Per-Gaussian editability maps</h3>
-          <p>Use semantic regions and mesh deformation to assign Gaussian-level weights for geometry, appearance, and source preservation.</p>
-        </article>
-        <article>
-          <h3>Editability map-guided morphing</h3>
-          <p>Optimize the neutral avatar using the editability maps and target views. An animatability-preserving objective maintains local Gaussian structure during the edit.</p>
-        </article>
-      </div>
-      <details class="objective">
-        <summary>Animatability-preserving objective</summary>
-        <figure>
-          <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/animatability.png"><img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/animatability.png" width="2747" height="1219" loading="lazy" alt="The paper’s animatability objective constrains positions and rotations with local anchors and preserves intra-triangle distribution statistics."></a>
-          <figcaption>The anchor loss regularizes Gaussian positions and rotations. The distribution loss preserves local position residuals and constrains color and scale.</figcaption>
-        </figure>
-      </details>
     </section>
 
     <section class="resources" id="reproduce">
@@ -195,7 +197,7 @@
     </section>
   </main>
   <footer class="wrap">
-    <p>KAIST, Visual Media Lab · Page layout inspired by <a href="https://nerfies.github.io/">Nerfies</a>.</p>
+    <p>KAIST, Visual Media Lab · Page layout inspired by <a href="https://shaelynz.github.io/gaublend_project/">GauBlend</a> and <a href="https://nerfies.github.io/">Nerfies</a>.</p>
     <p>Source data from <a href="https://doi.org/10.1145/3592455">NeRSemble</a>. The demo portraits were generated with GPT Image 2.</p>
   </footer>
 </body>

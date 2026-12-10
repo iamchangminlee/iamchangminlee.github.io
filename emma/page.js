@@ -34,7 +34,7 @@ for (const button of neutralButtons) {
 }
 changeNeutralCase(select.selectedOptions[0]);
 
-select.addEventListener("change", () => {
+function changeCase() {
   const option = select.selectedOptions[0];
   const { subject, motion } = option.dataset;
   const base = media + "selected/" + option.value + "/";
@@ -51,8 +51,34 @@ select.addEventListener("change", () => {
   fallback.href = player.src;
   fallback.textContent = `Play the ${style} comparison`;
   player.setAttribute("aria-label", `${style} animation comparing the input avatar, GAE and EMMA`);
+  for (const [index, button] of styleButtons.entries()) {
+    button.setAttribute("aria-pressed", String(index === select.selectedIndex));
+  }
   changeNeutralCase(option);
+}
+
+const gallery = byId("style-gallery");
+const styleButtons = [...select.options].map((option) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-pressed", String(option.selected));
+  const preview = document.createElement("span");
+  preview.className = "style-preview";
+  const image = document.createElement("img");
+  image.src = `${media}selected/${option.value}/comparison.webp?v=9`;
+  image.alt = "";
+  image.loading = "lazy";
+  preview.append(image);
+  button.append(preview, option.textContent);
+  button.addEventListener("click", () => {
+    select.value = option.value;
+    changeCase();
+  });
+  return button;
 });
+gallery.append(...styleButtons);
+gallery.hidden = false;
+byId("style-select").hidden = true;
 
 for (const player of document.querySelectorAll("video")) {
   player.addEventListener("play", () => {
