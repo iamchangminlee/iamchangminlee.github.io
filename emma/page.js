@@ -35,10 +35,8 @@ changeNeutralCase(select.selectedOptions[0]);
 
 function changeCase() {
   const option = select.selectedOptions[0];
-  const { subject, motion } = option.dataset;
   const base = media + "selected/" + option.value + "/";
   const style = option.textContent;
-  byId("study-case-label").textContent = `Subject ${subject} · ${motion}`;
 
   player.pause();
   player.src = base + "comparison.mp4?v=9";

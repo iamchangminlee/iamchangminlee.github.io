@@ -52,7 +52,6 @@ video { width: 100%; height: auto; }
   overflow-wrap: anywhere;
 }
 .comparison-labels.neutral { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.result-caption { margin-top: .55rem; text-align: center; font-size: .9rem; }
 
 .study-reference { display: flex; justify-content: center; align-items: start; gap: 1rem; margin: .75rem auto 2rem; }
 .study-reference select { font: inherit; }
