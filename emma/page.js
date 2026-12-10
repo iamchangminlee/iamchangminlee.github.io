@@ -41,7 +41,7 @@ function changeCase() {
   const style = option.textContent;
   const portrait = byId("study-input");
   portrait.src = base + "input.webp";
-  portrait.alt = `Input avatar for NeRSemble subject ${subject}`;
+  portrait.alt = `Source avatar for NeRSemble subject ${subject}`;
   byId("study-case-label").textContent = `Subject ${subject} · ${motion}`;
 
   player.pause();
@@ -50,7 +50,7 @@ function changeCase() {
   const fallback = player.querySelector("a");
   fallback.href = player.src;
   fallback.textContent = `Play the ${style} comparison`;
-  player.setAttribute("aria-label", `${style} animation comparing the input avatar, GAE and EMMA`);
+  player.setAttribute("aria-label", `${style} animation comparing the source avatar, GAE and EMMA`);
   for (const [index, button] of styleButtons.entries()) {
     button.setAttribute("aria-pressed", String(index === select.selectedIndex));
   }

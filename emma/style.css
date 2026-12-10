@@ -58,11 +58,10 @@ video { width: 100%; height: auto; }
 .comparison-labels.neutral { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .result-caption { margin-top: .55rem; text-align: center; font-size: .9rem; }
 
-.study-reference { display: flex; justify-content: center; align-items: start; gap: 1rem; margin: 1rem auto 0; }
+.study-reference { display: flex; justify-content: center; align-items: start; gap: 1rem; margin: .75rem auto 2rem; }
 .study-reference figure { width: 4.5rem; flex: none; text-align: center; }
 .study-reference figure img { border-radius: 5px; }
 .study-reference figcaption { margin-top: .25rem; font-size: .875rem; }
-.study-reference label { display: block; font-weight: 600; }
 .study-reference select { font: inherit; }
 .style-gallery { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .5rem; width: 100%; max-width: 40rem; }
 .style-gallery button {

@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.4/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=12">
-  <script defer src="page.js?v=12"></script>
+  <link rel="stylesheet" href="style.css?v=13">
+  <script defer src="page.js?v=13"></script>
   <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
 </head>
 <body id="top">
@@ -88,7 +88,7 @@
 
     <section class="paper-teaser wrap" aria-label="Paper teaser">
       <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp">
-        <img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp" width="2400" height="686" loading="lazy" alt="The EMMA teaser shows source Gaussian head avatars, the stylized characters, and their animation in held-out poses and expressions.">
+        <img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp" width="2400" height="686" loading="lazy" alt="Source Gaussian head avatars, stylized characters, and animation under unseen poses and expressions.">
       </a>
     </section>
 
@@ -96,30 +96,29 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="title is-3">Method</h2>
-          <p>EMMA edits the avatar in its neutral state while retaining the facial rig used for animation.</p>
         </div>
         <figure class="method-figure">
-          <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/method.png"><img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/method.png" width="4398" height="1477" loading="lazy" alt="Method overview from the paper. EMMA constructs target supervision from an edited frontal image, computes per-Gaussian editability maps, and optimizes the source avatar in its neutral state."></a>
+          <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/method.png"><img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/method.png" width="4398" height="1477" loading="lazy" alt="Method overview showing target supervision construction, per-Gaussian editability maps, and editability map-guided morphing."></a>
         </figure>
         <div class="method-steps">
           <article>
-            <h3>Target supervision construction</h3>
-            <p>Fit a target mesh to the frontal edit and complete its texture to provide consistent supervision across camera views.</p>
+            <h3>Target Supervision Construction</h3>
+            <p>The stylized frontal image provides detailed appearance. We fit and texture the target mesh, then render it from auxiliary viewpoints to obtain RGB images and alpha maps for appearance and silhouette supervision.</p>
           </article>
           <article>
-            <h3>Per-Gaussian editability maps</h3>
-            <p>Use semantic regions and mesh deformation to assign Gaussian-level weights for geometry, appearance, and source preservation.</p>
+            <h3>Per-Gaussian Editability Maps</h3>
+            <p>We use source region assignment, source-to-target mesh deformation, and target semantic labels to compute separate weights for target geometry, target appearance, and source preservation.</p>
           </article>
           <article>
-            <h3>Editability map-guided morphing</h3>
-            <p>Optimize the neutral avatar using the editability maps and target views. An animatability-preserving objective maintains local Gaussian structure during the edit.</p>
+            <h3>Editability Map-Guided Morphing</h3>
+            <p>We optimize the source avatar from multiple viewpoints of a single neutral pose and expression. Target-supervised morphing adapts shape and appearance, and the animatability-preserving objective maintains rendering quality under unseen poses and expressions.</p>
           </article>
         </div>
         <details class="objective">
           <summary>Animatability-preserving objective</summary>
           <figure>
             <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/animatability.png"><img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/animatability.png" width="2747" height="1219" loading="lazy" alt="The paper’s animatability objective constrains positions and rotations with local anchors and preserves intra-triangle distribution statistics."></a>
-            <figcaption>The anchor loss regularizes Gaussian positions and rotations. The distribution loss preserves local position residuals and constrains color and scale.</figcaption>
+            <figcaption>The anchor loss regularizes Gaussian positions and rotations relative to initialization. The distribution loss preserves intra-triangle position residuals and constrains local color deviations and scale statistics.</figcaption>
           </figure>
         </details>
       </div>
@@ -129,45 +128,45 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="title is-3">Results</h2>
-          <p>The source avatar, GaussianAvatar-Editor (GAE), and EMMA are shown side by side under the same held-out motion and camera view.</p>
+        </div>
+
+        <p class="has-text-centered has-text-weight-semibold" id="style-label">Target style</p>
+        <div class="study-reference">
+          <figure>
+            <img id="study-input" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/input.webp" width="550" height="802" loading="lazy" alt="Source avatar for NeRSemble subject 306">
+            <figcaption>Source avatar</figcaption>
+          </figure>
+          <div id="style-select">
+            <select id="study-case" aria-labelledby="style-label">
+              <option value="306_incredible_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10" selected>Mr. Incredible</option>
+              <option value="306_alien_v1" data-subject="306" data-motion="EXP-2" data-neutral-views="n03 n00 n10">Alien</option>
+              <option value="306_na_vi_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10">Na’vi</option>
+              <option value="306_clown_v1" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10">Clown</option>
+              <option value="218_megamind_v2" data-subject="218" data-motion="EXP-9" data-neutral-views="n03 n05 n10">Megamind</option>
+              <option value="218_gru_v2" data-subject="218" data-motion="EXP-9" data-neutral-views="n03 n05 n10">Gru</option>
+              <option value="264_yoda_v1" data-subject="264" data-motion="EXP-9" data-neutral-views="n05 n03 n10">Yoda</option>
+              <option value="264_thanos_v2" data-subject="264" data-motion="EXP-9" data-neutral-views="n01 n03 n10">Thanos</option>
+            </select>
+          </div>
+          <div id="style-gallery" class="style-gallery" role="group" aria-labelledby="style-label" hidden></div>
         </div>
 
         <div class="study-result">
-          <h3 class="title is-4 has-text-centered">Animation in held-out motion</h3>
+          <h3 class="title is-4 has-text-centered">Animatability under unseen poses and expressions</h3>
           <div class="comparison-labels">
-            <span>Input avatar</span>
+            <span>Source avatar</span>
             <span>GAE</span>
             <strong>EMMA</strong>
           </div>
-          <video id="study-animation" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.webp?v=9" controls playsinline loop preload="none" width="1650" height="802" aria-label="Mr. Incredible animation comparing the input avatar, GAE and EMMA">
+          <video id="study-animation" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.webp?v=9" controls playsinline loop preload="none" width="1650" height="802" aria-label="Mr. Incredible animation comparing the source avatar, GAE and EMMA">
             <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9">Play the Mr. Incredible comparison</a>
           </video>
           <p id="study-case-label" class="result-caption" aria-live="polite">Subject 306 · EXP-2</p>
-          <div class="study-reference">
-            <figure>
-              <img id="study-input" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/input.webp" width="550" height="802" loading="lazy" alt="Input avatar for NeRSemble subject 306">
-              <figcaption>Input avatar</figcaption>
-            </figure>
-            <div id="style-select">
-              <label for="study-case">Target style</label>
-              <select id="study-case">
-                <option value="306_incredible_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10" selected>Mr. Incredible</option>
-                <option value="306_alien_v1" data-subject="306" data-motion="EXP-2" data-neutral-views="n03 n00 n10">Alien</option>
-                <option value="306_na_vi_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10">Na’vi</option>
-                <option value="306_clown_v1" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10">Clown</option>
-                <option value="218_megamind_v2" data-subject="218" data-motion="EXP-9" data-neutral-views="n03 n05 n10">Megamind</option>
-                <option value="218_gru_v2" data-subject="218" data-motion="EXP-9" data-neutral-views="n03 n05 n10">Gru</option>
-                <option value="264_yoda_v1" data-subject="264" data-motion="EXP-9" data-neutral-views="n05 n03 n10">Yoda</option>
-                <option value="264_thanos_v2" data-subject="264" data-motion="EXP-9" data-neutral-views="n01 n03 n10">Thanos</option>
-              </select>
-            </div>
-            <div id="style-gallery" class="style-gallery" role="group" aria-label="Target style" hidden></div>
-          </div>
         </div>
 
         <div class="study-result" id="3d-comparison">
           <div class="study-heading">
-            <h3 class="title is-4">3D comparison</h3>
+            <h3 class="title is-4">Neutral-state stylization</h3>
             <div id="study-views" class="study-controls" hidden role="group" aria-label="Select a neutral-state view">
               <button type="button" data-view="n01" aria-pressed="true">View 1</button>
               <button type="button" data-view="n03" aria-pressed="false">View 2</button>
