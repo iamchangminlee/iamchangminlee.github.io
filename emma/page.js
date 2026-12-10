@@ -3,25 +3,33 @@ const media = document.querySelector('meta[name="emma-media-root"]')?.content ??
 const select = byId("study-case");
 const player = byId("study-animation");
 const neutralImage = byId("study-neutral");
-const neutralViews = byId("study-views");
-let viewIndex = 0;
+const viewSlider = byId("study-view-slider");
+const autoAdvance = byId("study-auto-advance");
+const viewed = new Set();
+let advanceTimer;
 
-function showNeutral(option, advance = false) {
+function showNeutral(option, viewIndex = 0) {
   const views = option.dataset.neutralViews.split(" ");
-  viewIndex = advance ? (viewIndex + 1) % views.length : 0;
   const label = `View ${viewIndex + 1}`;
   const url = media + "selected/" + option.value + "/neutral-" + views[viewIndex] + ".webp?v=14";
+  viewSlider.max = views.length - 1;
+  viewSlider.value = viewIndex;
+  viewSlider.disabled = views.length < 2;
   neutralImage.src = url;
   neutralImage.alt = `${option.textContent} at ${label}. Source avatar, DGE, GaussCtrl, GaussianAvatar-Editor and EMMA from left to right.`;
   byId("study-neutral-link").href = url;
-  byId("study-view-status").textContent = `${label} of ${views.length}`;
-  neutralViews.hidden = views.length < 2;
+  const status = `${label} of ${views.length}`;
+  byId("study-view-status").textContent = status;
+  viewSlider.setAttribute("aria-valuetext", status);
+  viewed.add(viewIndex);
 }
 
-byId("study-next-view").addEventListener("click", () => showNeutral(select.selectedOptions[0], true));
 showNeutral(select.selectedOptions[0]);
+byId("study-views").hidden = false;
 
 function changeCase() {
+  clearTimeout(advanceTimer);
+  viewed.clear();
   const option = select.selectedOptions[0];
   const base = media + "selected/" + option.value + "/";
   const style = option.textContent;
@@ -38,6 +46,28 @@ function changeCase() {
   }
   showNeutral(option);
 }
+
+function advanceStyle(play = false) {
+  if (!autoAdvance.checked || select.selectedIndex >= select.options.length - 1) return;
+  select.selectedIndex += 1;
+  changeCase();
+  if (play) player.play().catch(() => {});
+}
+
+viewSlider.addEventListener("input", () => {
+  clearTimeout(advanceTimer);
+  showNeutral(select.selectedOptions[0], viewSlider.valueAsNumber);
+});
+viewSlider.addEventListener("change", () => {
+  const last = Number(viewSlider.max);
+  if (autoAdvance.checked && player.paused && last > 0 && viewed.size === last + 1 && viewSlider.valueAsNumber === last) {
+    clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(advanceStyle, 3000);
+  }
+});
+autoAdvance.addEventListener("change", () => clearTimeout(advanceTimer));
+player.addEventListener("play", () => clearTimeout(advanceTimer));
+player.addEventListener("ended", () => advanceStyle(true));
 
 const gallery = byId("style-gallery");
 const styleButtons = [...select.options].map((option) => {

@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.4/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=18">
-  <script defer src="page.js?v=18"></script>
+  <link rel="stylesheet" href="style.css?v=19">
+  <script defer src="page.js?v=19"></script>
   <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
 </head>
 <body id="top">
@@ -66,24 +66,26 @@
       </div>
     </section>
 
-    <section class="section abstract wrap">
-      <h2 class="title is-3 has-text-centered">Abstract</h2>
-      <p>
-        Transforming animatable 4D Gaussian head avatars into target styles requires
-        modifying appearance and geometry while preserving the source identity and facial
-        motion. Existing methods using diffusion-edited renderings as supervision
-        struggle when stylization requires coordinated changes to the source avatar's
-        facial proportions, overall head shape, and silhouette. This difficulty arises because the edited views provide view-specific targets instead of a consistent 3D target shape before optimization. We propose <em>Editability Map-Guided
-        Morphing</em>, which constructs target supervision from a stylized frontal image
-        and a corresponding textured mesh. The image captures detailed appearance,
-        while the mesh provides an explicit geometric reference and consistent
-        multi-view supervision. Per-Gaussian editability maps separately weight target
-        geometry, target appearance, and source preservation. We formulate an
-        animatability-preserving objective that maintains rendering quality under
-        unseen poses and expressions without animated-frame supervision. Experiments
-        on diverse target characters demonstrate improved target consistency and
-        animation stability over baselines.
-      </p>
+    <section class="section abstract">
+      <div class="wrap">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <p>
+          Transforming animatable 4D Gaussian head avatars into target styles requires
+          modifying appearance and geometry while preserving the source identity and facial
+          motion. Existing methods using diffusion-edited renderings as supervision
+          struggle when stylization requires coordinated changes to the source avatar's
+          facial proportions, overall head shape, and silhouette. This difficulty arises because the edited views provide view-specific targets instead of a consistent 3D target shape before optimization. We propose <em>Editability Map-Guided
+          Morphing</em>, which constructs target supervision from a stylized frontal image
+          and a corresponding textured mesh. The image captures detailed appearance,
+          while the mesh provides an explicit geometric reference and consistent
+          multi-view supervision. Per-Gaussian editability maps separately weight target
+          geometry, target appearance, and source preservation. We formulate an
+          animatability-preserving objective that maintains rendering quality under
+          unseen poses and expressions without animated-frame supervision. Experiments
+          on diverse target characters demonstrate improved target consistency and
+          animation stability over baselines.
+        </p>
+      </div>
     </section>
 
     <section class="section" id="method">
@@ -147,8 +149,11 @@
             <img id="study-neutral" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=14" width="2750" height="802" loading="lazy" alt="Mr. Incredible at View 1. Source avatar, DGE, GaussCtrl, GaussianAvatar-Editor and EMMA from left to right.">
           </a>
           <div id="study-views" class="study-controls" hidden>
-            <output id="study-view-status">View 1 of 3</output>
-            <button id="study-next-view" type="button" aria-controls="study-neutral">Next view</button>
+            <input id="study-view-slider" type="range" min="0" max="2" step="1" value="0" aria-label="Neutral-state view" aria-valuetext="View 1 of 3" aria-controls="study-neutral">
+            <div class="study-view-meta">
+              <output id="study-view-status" for="study-view-slider">View 1 of 3</output>
+              <label><input id="study-auto-advance" type="checkbox" checked> Auto-advance styles</label>
+            </div>
           </div>
         </div>
 
@@ -159,7 +164,7 @@
             <span>Gaussian<wbr>Avatar-Editor</span>
             <strong>EMMA</strong>
           </div>
-          <video id="study-animation" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.webp?v=9" controls playsinline loop preload="none" width="1650" height="802" aria-label="Mr. Incredible animation comparing the source avatar, GaussianAvatar-Editor and EMMA">
+          <video id="study-animation" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.webp?v=9" controls playsinline preload="none" width="1650" height="802" aria-label="Mr. Incredible animation comparing the source avatar, GaussianAvatar-Editor and EMMA">
             <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9">Play the Mr. Incredible comparison</a>
           </video>
         </div>

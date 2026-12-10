@@ -25,27 +25,28 @@ video { width: 100%; height: auto; }
 .publication-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
 
 .film .hero-body { padding-top: 0; }
-.film figcaption { max-width: 48rem; margin: .85rem auto 0; }
-.abstract p { max-width: 48rem; margin: 0 auto; text-align: justify; }
+.film figcaption { margin-top: .85rem; }
+.abstract p { text-align: justify; }
 .section-head { margin: 0 auto 1.5rem; max-width: 47rem; text-align: center; }
 .section-head .title { margin-bottom: .75rem; }
 
 .method-figure img { width: 100%; }
-.method-steps { display: grid; gap: 1rem; max-width: 48rem; margin: 1rem auto 0; }
+.method-steps { display: grid; gap: 1rem; margin-top: 1rem; }
 .method-steps h3 { color: #363636; font-weight: 700; }
 .method-steps p { margin-top: .35rem; }
 
 .study-result + .study-result { margin-top: 3rem; }
 .study-result .title { margin-bottom: 1.5rem; }
 .study-result video, #study-neutral { border-radius: 5px; }
-.study-controls:not([hidden]) {
-  display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: .85rem;
-}
-.study-controls button, .citation-actions button {
+.study-controls { display: grid; gap: .35rem; margin-top: .85rem; }
+#study-view-slider { width: 100%; min-height: 1.75rem; margin: 0; cursor: ew-resize; }
+.study-controls input { accent-color: var(--selected); }
+.study-view-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; font-size: .9rem; }
+.citation-actions button {
   min-height: 2.4rem; padding: .35rem .75rem; border: 1px solid var(--border);
   border-radius: 5px; background: #fff; color: #363636; font: inherit; font-size: .9rem; cursor: pointer;
 }
-.study-controls button:hover, .citation-actions button:hover { border-color: var(--selected); }
+.citation-actions button:hover { border-color: var(--selected); }
 .comparison-labels {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end; text-align: center; margin: .35rem 0; font-weight: 600;
