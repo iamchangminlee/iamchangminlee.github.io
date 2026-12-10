@@ -8,9 +8,9 @@ const neutralButtons = [...neutralViews.querySelectorAll("button")];
 
 function showNeutral(option, button) {
   const label = button.textContent;
-  const url = media + "selected/" + option.value + "/neutral-" + button.dataset.view + ".webp?v=10";
+  const url = media + "selected/" + option.value + "/neutral-" + button.dataset.view + ".webp?v=14";
   neutralImage.src = url;
-  neutralImage.alt = `${option.textContent} at ${label}. DGE, GaussCtrl, GAE and EMMA from left to right.`;
+  neutralImage.alt = `${option.textContent} at ${label}. Source avatar, DGE, GaussCtrl, GAE and EMMA from left to right.`;
   byId("study-neutral-link").href = url;
   byId("neutral-caption").textContent = `Neutral state · ${label} · DGE rendered with the subject-specific camera calibration`;
   for (const viewButton of neutralButtons) {
@@ -39,9 +39,6 @@ function changeCase() {
   const { subject, motion } = option.dataset;
   const base = media + "selected/" + option.value + "/";
   const style = option.textContent;
-  const portrait = byId("study-input");
-  portrait.src = base + "input.webp";
-  portrait.alt = `Source avatar for NeRSemble subject ${subject}`;
   byId("study-case-label").textContent = `Subject ${subject} · ${motion}`;
 
   player.pause();
@@ -62,14 +59,14 @@ const styleButtons = [...select.options].map((option) => {
   const button = document.createElement("button");
   button.type = "button";
   button.setAttribute("aria-pressed", String(option.selected));
-  const preview = document.createElement("span");
-  preview.className = "style-preview";
   const image = document.createElement("img");
-  image.src = `${media}selected/${option.value}/comparison.webp?v=9`;
+  image.className = "style-preview";
+  image.src = `${media}selected/${option.value}/neutral-frontal.webp`;
+  image.width = 220;
+  image.height = 321;
   image.alt = "";
   image.loading = "lazy";
-  preview.append(image);
-  button.append(preview, option.textContent);
+  button.append(image, option.textContent);
   button.addEventListener("click", () => {
     select.value = option.value;
     changeCase();

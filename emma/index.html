@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.4/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=13">
-  <script defer src="page.js?v=13"></script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script defer src="page.js?v=14"></script>
   <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
 </head>
 <body id="top">
@@ -86,12 +86,6 @@
       </p>
     </section>
 
-    <section class="paper-teaser wrap" aria-label="Paper teaser">
-      <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp">
-        <img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp" width="2400" height="686" loading="lazy" alt="Source Gaussian head avatars, stylized characters, and animation under unseen poses and expressions.">
-      </a>
-    </section>
-
     <section class="section" id="method">
       <div class="wrap">
         <div class="section-head">
@@ -114,13 +108,6 @@
             <p>We optimize the source avatar from multiple viewpoints of a single neutral pose and expression. Target-supervised morphing adapts shape and appearance, and the animatability-preserving objective maintains rendering quality under unseen poses and expressions.</p>
           </article>
         </div>
-        <details class="objective">
-          <summary>Animatability-preserving objective</summary>
-          <figure>
-            <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/animatability.png"><img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/animatability.png" width="2747" height="1219" loading="lazy" alt="The paper’s animatability objective constrains positions and rotations with local anchors and preserves intra-triangle distribution statistics."></a>
-            <figcaption>The anchor loss regularizes Gaussian positions and rotations relative to initialization. The distribution loss preserves intra-triangle position residuals and constrains local color deviations and scale statistics.</figcaption>
-          </figure>
-        </details>
       </div>
     </section>
 
@@ -132,10 +119,6 @@
 
         <p class="has-text-centered has-text-weight-semibold" id="style-label">Target style</p>
         <div class="study-reference">
-          <figure>
-            <img id="study-input" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/input.webp" width="550" height="802" loading="lazy" alt="Source avatar for NeRSemble subject 306">
-            <figcaption>Source avatar</figcaption>
-          </figure>
           <div id="style-select">
             <select id="study-case" aria-labelledby="style-label">
               <option value="306_incredible_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10" selected>Mr. Incredible</option>
@@ -151,6 +134,28 @@
           <div id="style-gallery" class="style-gallery" role="group" aria-labelledby="style-label" hidden></div>
         </div>
 
+        <div class="study-result" id="3d-comparison">
+          <div class="study-heading">
+            <h3 class="title is-4">Neutral-state stylization</h3>
+            <div id="study-views" class="study-controls" hidden role="group" aria-label="Select a neutral-state view">
+              <button type="button" data-view="n01" aria-pressed="true">View 1</button>
+              <button type="button" data-view="n03" aria-pressed="false">View 2</button>
+              <button type="button" data-view="n10" aria-pressed="false">View 3</button>
+            </div>
+          </div>
+          <div class="comparison-labels neutral">
+            <span>Source avatar</span>
+            <span>DGE</span>
+            <span>GaussCtrl</span>
+            <span>GAE</span>
+            <strong>EMMA</strong>
+          </div>
+          <a id="study-neutral-link" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=14">
+            <img id="study-neutral" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=14" width="2750" height="802" loading="lazy" alt="Mr. Incredible at View 1. Source avatar, DGE, GaussCtrl, GAE and EMMA from left to right.">
+          </a>
+          <p id="neutral-caption" class="result-caption">Neutral state · View 1 · DGE rendered with the subject-specific camera calibration</p>
+        </div>
+
         <div class="study-result">
           <h3 class="title is-4 has-text-centered">Animatability under unseen poses and expressions</h3>
           <div class="comparison-labels">
@@ -162,27 +167,6 @@
             <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9">Play the Mr. Incredible comparison</a>
           </video>
           <p id="study-case-label" class="result-caption" aria-live="polite">Subject 306 · EXP-2</p>
-        </div>
-
-        <div class="study-result" id="3d-comparison">
-          <div class="study-heading">
-            <h3 class="title is-4">Neutral-state stylization</h3>
-            <div id="study-views" class="study-controls" hidden role="group" aria-label="Select a neutral-state view">
-              <button type="button" data-view="n01" aria-pressed="true">View 1</button>
-              <button type="button" data-view="n03" aria-pressed="false">View 2</button>
-              <button type="button" data-view="n10" aria-pressed="false">View 3</button>
-            </div>
-          </div>
-          <div class="comparison-labels neutral">
-            <span>DGE</span>
-            <span>GaussCtrl</span>
-            <span>GAE</span>
-            <strong>EMMA</strong>
-          </div>
-          <a id="study-neutral-link" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=10">
-            <img id="study-neutral" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=10" width="2200" height="802" loading="lazy" alt="Mr. Incredible at View 1. DGE, GaussCtrl, GAE and EMMA from left to right.">
-          </a>
-          <p id="neutral-caption" class="result-caption">Neutral state · View 1 · DGE rendered with the subject-specific camera calibration</p>
         </div>
       </div>
     </section>
