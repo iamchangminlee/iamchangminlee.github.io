@@ -10,41 +10,64 @@
   <link rel="canonical" href="https://iamchangminlee.github.io/emma/">
   <meta name="theme-color" content="#ffffff">
   <title>Editability Map-Guided Morphing for 4D Gaussian Head Avatar Stylization</title>
-  <link rel="stylesheet" href="style.css?v=11">
-  <script defer src="page.js?v=11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="style.css?v=12">
+  <script defer src="page.js?v=12"></script>
   <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="intro wrap">
-    <h1>Editability Map-Guided Morphing <span>for 4D Gaussian Head Avatar Stylization</span></h1>
-    <p class="conference">AAAI 2027</p>
-    <p class="authors">
-      <span><a href="https://iamchangminlee.github.io/">Changmin Lee</a></span>
-      <span>Hyeonho Na</span>
-      <span>Kwan Yun</span>
-      <span>Junyong Noh</span>
-    </p>
-    <p class="affiliation">KAIST, Visual Media Lab</p>
-    <nav class="actions" aria-label="Publication links">
-      <a class="button" href="https://arxiv.org/abs/2612.14733">arXiv</a>
-      <a class="button" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/supplementary.pdf">Supplementary Material</a>
-      <a class="button" href="https://github.com/iamchangminlee/emma">Code</a>
-    </nav>
+  <nav class="navbar home-nav" aria-label="Homepage">
+    <a class="navbar-item" href="https://iamchangminlee.github.io/" aria-label="Changmin Lee’s homepage">
+      <span class="icon" aria-hidden="true"><i class="fas fa-home"></i></span>
+    </a>
+  </nav>
+  <header class="hero has-text-centered">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h1 class="title is-2 publication-title">Editability Map-Guided Morphing <span>for 4D Gaussian Head Avatar Stylization</span></h1>
+        <p class="publication-venue">AAAI 2027</p>
+        <p class="publication-authors is-size-5">
+          <span><a href="https://iamchangminlee.github.io/">Changmin Lee</a></span>
+          <span>Hyeonho Na</span>
+          <span>Kwan Yun</span>
+          <span>Junyong Noh</span>
+        </p>
+        <p class="publication-affiliation is-size-5">KAIST, Visual Media Lab</p>
+        <nav class="publication-links" aria-label="Publication links">
+          <a class="button is-rounded is-dark" href="https://arxiv.org/abs/2612.14733">
+            <span class="icon" aria-hidden="true"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+          </a>
+          <a class="button is-rounded is-dark" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/supplementary.pdf">
+            <span class="icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span><span>Supplementary Material</span>
+          </a>
+          <a class="button is-rounded is-dark" href="https://github.com/iamchangminlee/emma">
+            <span class="icon" aria-hidden="true"><i class="fab fa-github"></i></span><span>Code</span>
+          </a>
+        </nav>
+      </div>
+    </div>
   </header>
 
   <main id="main">
-    <section class="film wrap" id="video" aria-label="Paper video">
-      <figure>
-        <video src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/emma.mp4" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/video-poster.webp" controls playsinline preload="metadata" width="1920" height="840" aria-label="Paper video showing original and stylized head avatars">
-          <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/emma.mp4">Play the paper video</a>
-        </video>
-        <figcaption>From a rigged Gaussian head avatar to a stylized character that can be animated with new poses and expressions.</figcaption>
-      </figure>
+    <section class="hero film" id="video" aria-label="Paper video">
+      <div class="hero-body">
+        <figure class="container is-max-desktop has-text-centered">
+          <video id="paper-video" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/emma.mp4" poster="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/video-poster.webp" controls muted loop playsinline preload="metadata" width="1920" height="840" aria-label="Paper video showing original and stylized head avatars">
+            <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/emma.mp4">Play the paper video</a>
+          </video>
+          <figcaption><strong>EMMA</strong> transfers a target style’s shape and appearance to a rigged Gaussian head avatar that can be animated with unseen poses and expressions.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="abstract wrap">
-      <h2>Abstract</h2>
+    <section class="section abstract wrap">
+      <h2 class="title is-3 has-text-centered">Abstract</h2>
       <p>
         Transforming animatable 4D Gaussian head avatars into target styles requires
         modifying appearance and geometry while preserving the source identity and facial
@@ -63,7 +86,7 @@
       </p>
     </section>
 
-    <section class="teaser wrap" aria-label="Paper teaser">
+    <section class="paper-teaser wrap" aria-label="Paper teaser">
       <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp">
         <img src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/teaser.webp" width="2400" height="686" loading="lazy" alt="The EMMA teaser shows source Gaussian head avatars, the stylized characters, and their animation in held-out poses and expressions.">
       </a>
@@ -72,7 +95,7 @@
     <section class="section" id="method">
       <div class="wrap">
         <div class="section-head">
-          <h2>Method</h2>
+          <h2 class="title is-3">Method</h2>
           <p>EMMA edits the avatar in its neutral state while retaining the facial rig used for animation.</p>
         </div>
         <figure class="method-figure">
@@ -102,36 +125,15 @@
       </div>
     </section>
 
-    <section class="section show" id="results">
+    <section class="section" id="results">
       <div class="wrap">
         <div class="section-head">
-          <h2>Qualitative results</h2>
+          <h2 class="title is-3">Results</h2>
           <p>The source avatar, GaussianAvatar-Editor (GAE), and EMMA are shown side by side under the same held-out motion and camera view.</p>
         </div>
 
-        <div class="study-reference">
-          <figure>
-            <img id="study-input" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/input.webp" width="550" height="802" loading="lazy" alt="Input avatar for NeRSemble subject 306">
-            <figcaption>Input avatar</figcaption>
-          </figure>
-          <div id="style-select">
-            <label for="study-case">Target style</label>
-            <select id="study-case">
-              <option value="306_incredible_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10" selected>Mr. Incredible</option>
-              <option value="306_alien_v1" data-subject="306" data-motion="EXP-2" data-neutral-views="n03 n00 n10">Alien</option>
-              <option value="306_na_vi_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10">Na’vi</option>
-              <option value="306_clown_v1" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10">Clown</option>
-              <option value="218_megamind_v2" data-subject="218" data-motion="EXP-9" data-neutral-views="n03 n05 n10">Megamind</option>
-              <option value="218_gru_v2" data-subject="218" data-motion="EXP-9" data-neutral-views="n03 n05 n10">Gru</option>
-              <option value="264_yoda_v1" data-subject="264" data-motion="EXP-9" data-neutral-views="n05 n03 n10">Yoda</option>
-              <option value="264_thanos_v2" data-subject="264" data-motion="EXP-9" data-neutral-views="n01 n03 n10">Thanos</option>
-            </select>
-          </div>
-          <div id="style-gallery" class="style-gallery" role="group" aria-label="Target style" hidden></div>
-        </div>
-
         <div class="study-result">
-          <h3>Animation in held-out motion</h3>
+          <h3 class="title is-4 has-text-centered">Animation in held-out motion</h3>
           <div class="comparison-labels">
             <span>Input avatar</span>
             <span>GAE</span>
@@ -141,11 +143,31 @@
             <a href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/comparison.mp4?v=9">Play the Mr. Incredible comparison</a>
           </video>
           <p id="study-case-label" class="result-caption" aria-live="polite">Subject 306 · EXP-2</p>
+          <div class="study-reference">
+            <figure>
+              <img id="study-input" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/input.webp" width="550" height="802" loading="lazy" alt="Input avatar for NeRSemble subject 306">
+              <figcaption>Input avatar</figcaption>
+            </figure>
+            <div id="style-select">
+              <label for="study-case">Target style</label>
+              <select id="study-case">
+                <option value="306_incredible_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10" selected>Mr. Incredible</option>
+                <option value="306_alien_v1" data-subject="306" data-motion="EXP-2" data-neutral-views="n03 n00 n10">Alien</option>
+                <option value="306_na_vi_v2" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10">Na’vi</option>
+                <option value="306_clown_v1" data-subject="306" data-motion="EXP-2" data-neutral-views="n01 n03 n10">Clown</option>
+                <option value="218_megamind_v2" data-subject="218" data-motion="EXP-9" data-neutral-views="n03 n05 n10">Megamind</option>
+                <option value="218_gru_v2" data-subject="218" data-motion="EXP-9" data-neutral-views="n03 n05 n10">Gru</option>
+                <option value="264_yoda_v1" data-subject="264" data-motion="EXP-9" data-neutral-views="n05 n03 n10">Yoda</option>
+                <option value="264_thanos_v2" data-subject="264" data-motion="EXP-9" data-neutral-views="n01 n03 n10">Thanos</option>
+              </select>
+            </div>
+            <div id="style-gallery" class="style-gallery" role="group" aria-label="Target style" hidden></div>
+          </div>
         </div>
 
         <div class="study-result" id="3d-comparison">
           <div class="study-heading">
-            <h3>3D comparison</h3>
+            <h3 class="title is-4">3D comparison</h3>
             <div id="study-views" class="study-controls" hidden role="group" aria-label="Select a neutral-state view">
               <button type="button" data-view="n01" aria-pressed="true">View 1</button>
               <button type="button" data-view="n03" aria-pressed="false">View 2</button>
@@ -169,7 +191,7 @@
     <section class="resources" id="reproduce">
       <div class="wrap resource-inner">
         <div>
-          <h2>Reproduce the results</h2>
+          <h2 class="title is-4">Reproduce the results</h2>
           <p>We have requested permission to release the pretrained subject 306 input avatar and are awaiting a response. With licensed access to NeRSemble, you can build the avatar locally using Graphonomy and GaussianAvatars. The code repository includes the two stylized frontal targets.</p>
         </div>
         <div class="resource-links">
@@ -181,7 +203,7 @@
 
     <section class="section wrap" id="citation">
       <div class="citation-head">
-        <h2>Citation</h2>
+        <h2 class="title is-3">BibTeX</h2>
         <div class="citation-actions">
           <button type="button" id="copy-bib" hidden>Copy BibTeX</button>
           <a href="lee2027emma.bib" download>Download .bib</a>
@@ -196,9 +218,11 @@
       <span class="sr-only" id="copy-status" role="status"></span>
     </section>
   </main>
-  <footer class="wrap">
-    <p>KAIST, Visual Media Lab · Page layout inspired by <a href="https://shaelynz.github.io/gaublend_project/">GauBlend</a> and <a href="https://nerfies.github.io/">Nerfies</a>.</p>
-    <p>Source data from <a href="https://doi.org/10.1145/3592455">NeRSemble</a>. The demo portraits were generated with GPT Image 2.</p>
+  <footer class="footer">
+    <div class="wrap">
+      <p>Page layout follows <a href="https://shaelynz.github.io/gaublend_project/">GauBlend</a> and adapts the <a href="https://nerfies.github.io/">Nerfies</a> template under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <p>Source data from <a href="https://doi.org/10.1145/3592455">NeRSemble</a>. The demo portraits were generated with GPT Image 2.</p>
+    </div>
   </footer>
 </body>
 </html>

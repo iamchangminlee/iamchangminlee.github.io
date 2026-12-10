@@ -88,6 +88,10 @@ for (const player of document.querySelectorAll("video")) {
   });
 }
 
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  byId("paper-video").play().catch(() => {});
+}
+
 const copy = document.getElementById("copy-bib");
 if (navigator.clipboard?.writeText) {
   const bib = document.getElementById("bib");
