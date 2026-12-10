@@ -19,5 +19,5 @@ a:hover { color: var(--personal-hover); }
 a small, a:hover small { color: var(--personal-muted); }
 .social-icons a { color: var(--personal-navy) !important; }
 .social-icons a:hover { background-color: var(--personal-paper); color: var(--personal-hover) !important; }
-.publications ol.bibliography li .links a.btn { color: var(--personal-navy); border-color: var(--personal-navy); }
+.publications ol.bibliography li .links a.btn { color: var(--personal-navy); border-color: var(--personal-navy); white-space: nowrap; }
 .publications ol.bibliography li .links a.btn:hover { color: var(--personal-hover); border-color: var(--personal-hover); }
