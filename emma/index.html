@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.4/css/academicons.min.css">
-  <link rel="stylesheet" href="style.css?v=17">
-  <script defer src="page.js?v=17"></script>
+  <link rel="stylesheet" href="style.css?v=18">
+  <script defer src="page.js?v=18"></script>
   <meta name="emma-media-root" content="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/">
 </head>
 <body id="top">
@@ -135,14 +135,7 @@
         </div>
 
         <div class="study-result" id="3d-comparison">
-          <div class="study-heading">
-            <h3 class="title is-4">Neutral-state stylization</h3>
-            <div id="study-views" class="study-controls" hidden role="group" aria-label="Select a neutral-state view">
-              <button type="button" data-view="n01" aria-pressed="true">View 1</button>
-              <button type="button" data-view="n03" aria-pressed="false">View 2</button>
-              <button type="button" data-view="n10" aria-pressed="false">View 3</button>
-            </div>
-          </div>
+          <h3 class="title is-4 has-text-centered">Neutral-state stylization</h3>
           <div class="comparison-labels neutral">
             <span>Source avatar</span>
             <span>DGE</span>
@@ -153,6 +146,10 @@
           <a id="study-neutral-link" href="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=14">
             <img id="study-neutral" src="https://emma-gaussian-head-avatars.k2t55whrh6.chatgpt.site/media/selected/306_incredible_v2/neutral-n01.webp?v=14" width="2750" height="802" loading="lazy" alt="Mr. Incredible at View 1. Source avatar, DGE, GaussCtrl, GaussianAvatar-Editor and EMMA from left to right.">
           </a>
+          <div id="study-views" class="study-controls" hidden>
+            <output id="study-view-status">View 1 of 3</output>
+            <button id="study-next-view" type="button" aria-controls="study-neutral">Next view</button>
+          </div>
         </div>
 
         <div class="study-result">
