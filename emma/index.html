@@ -96,15 +96,15 @@
         </figure>
         <div class="method-steps">
           <article>
-            <h3>Target Supervision Construction</h3>
+            <h3>1. Target Supervision Construction</h3>
             <p>The stylized frontal image provides detailed appearance. We fit and texture the target mesh, then render it from auxiliary viewpoints to obtain RGB images and alpha maps for appearance and silhouette supervision.</p>
           </article>
           <article>
-            <h3>Per-Gaussian Editability Maps</h3>
+            <h3>2. Per-Gaussian Editability Maps</h3>
             <p>We use source region assignment, source-to-target mesh deformation, and target semantic labels to compute separate weights for target geometry, target appearance, and source preservation.</p>
           </article>
           <article>
-            <h3>Editability Map-Guided Morphing</h3>
+            <h3>3. Editability Map-Guided Morphing</h3>
             <p>We optimize the source avatar from multiple viewpoints of a single neutral pose and expression. Target-supervised morphing adapts shape and appearance, and the animatability-preserving objective maintains rendering quality under unseen poses and expressions.</p>
           </article>
         </div>
