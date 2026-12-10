@@ -12,7 +12,6 @@ function showNeutral(option, button) {
   neutralImage.src = url;
   neutralImage.alt = `${option.textContent} at ${label}. Source avatar, DGE, GaussCtrl, GAE and EMMA from left to right.`;
   byId("study-neutral-link").href = url;
-  byId("neutral-caption").textContent = `Neutral state · ${label} · DGE rendered with the subject-specific camera calibration`;
   for (const viewButton of neutralButtons) {
     viewButton.setAttribute("aria-pressed", String(viewButton === button));
   }
@@ -59,14 +58,20 @@ const styleButtons = [...select.options].map((option) => {
   const button = document.createElement("button");
   button.type = "button";
   button.setAttribute("aria-pressed", String(option.selected));
+  const preview = document.createElement("span");
+  preview.className = "style-preview";
   const image = document.createElement("img");
-  image.className = "style-preview";
   image.src = `${media}selected/${option.value}/neutral-frontal.webp`;
   image.width = 220;
   image.height = 321;
   image.alt = "";
   image.loading = "lazy";
-  button.append(image, option.textContent);
+  const [noseX, noseY] = option.dataset.nose.split(" ").map(Number);
+  const offsetX = 50 - 100 * noseX / image.width;
+  const offsetY = 50 - 100 * noseY / image.height;
+  image.style.transform = `translate(${offsetX}%, ${offsetY}%)`;
+  preview.append(image);
+  button.append(preview, option.textContent);
   button.addEventListener("click", () => {
     select.value = option.value;
     changeCase();
